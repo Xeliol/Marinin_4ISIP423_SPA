@@ -51,26 +51,53 @@ namespace ISIP423_Marinin_SPA.Pages
             if ((NavigationData.CurrentData as CurData).Type == 1)
             {
                 Button clickedButton = sender as Button;
-
                 ListBoxItem listBoxItem = (ListBoxItem)ProductListBox.ContainerFromElement(clickedButton);
 
                 if (listBoxItem != null)
                 {
                     Products dataItem = listBoxItem.Content as Products;
 
-                    if (Core.Context.Cart.Where(c => c.UserID == user.ID).Count() == 0)
+                    if (dataItem == null) return;
+
+                    if (dataItem.Stock <= 0)
                     {
-                        Core.Context.Cart.Add(new Cart { UserID = user.ID });
+                        MessageBox.Show($"Товара «{dataItem.Name}» нет в наличии.",
+                            "Нет в наличии", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    var cartEntity = Core.Context.Cart.FirstOrDefault(c => c.UserID == user.ID);
+                    if (cartEntity == null)
+                    {
+                        cartEntity = new Cart { UserID = user.ID };
+                        Core.Context.Cart.Add(cartEntity);
                         Core.Context.SaveChanges();
                     }
 
-                    Core.Context.ProductsCart.Add(new ProductsCart { CartID = Core.Context.Cart.Where(c => c.UserID == user.ID).First().CartID, ProductID = dataItem.ProductID });
+                    int inCart = Core.Context.ProductsCart
+                        .Count(pc => pc.CartID == cartEntity.CartID && pc.ProductID == dataItem.ProductID);
 
+                    if (inCart >= dataItem.Stock)
+                    {
+                        MessageBox.Show(
+                            $"В корзине уже {inCart} шт. товара «{dataItem.Name}», а на складе только {dataItem.Stock} шт.\n" +
+                            "Добавить больше нельзя.",
+                            "Недостаточно товара", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    Core.Context.ProductsCart.Add(new ProductsCart
+                    {
+                        CartID = cartEntity.CartID,
+                        ProductID = dataItem.ProductID
+                    });
                     Core.Context.SaveChanges();
                 }
             }
             else
-                MessageBox.Show("Только зарегистрированные клиенты могут пользоваться коризной.");
+            {
+                MessageBox.Show("Только зарегистрированные клиенты могут пользоваться корзиной.");
+            }
         }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)

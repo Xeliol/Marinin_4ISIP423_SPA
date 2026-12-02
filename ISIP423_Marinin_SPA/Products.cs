@@ -29,6 +29,7 @@ namespace ISIP423_Marinin_SPA
         public string Description { get; set; }
         public double Sale { get; set; }
         public string ImagePath { get; set; }
+        public int Stock { get; set; }
     
         public virtual Manufacturers Manufacturers { get; set; }
         public virtual ProductTypes ProductTypes { get; set; }

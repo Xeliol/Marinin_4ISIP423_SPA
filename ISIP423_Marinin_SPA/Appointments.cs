@@ -19,6 +19,7 @@ namespace ISIP423_Marinin_SPA
         public int ServiceID { get; set; }
         public System.DateTime Date { get; set; }
         public bool Reserved { get; set; }
+        public bool Completed { get; set; }
     
         public virtual Services Services { get; set; }
         public virtual Users Users { get; set; }

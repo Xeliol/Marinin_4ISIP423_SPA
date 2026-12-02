@@ -27,6 +27,12 @@ namespace ISIP423_Marinin_SPA.Pages
                 TbPhotoStatus.Text = string.IsNullOrWhiteSpace(_currentProduct.ImagePath)
                     ? "Не выбрано" : System.IO.Path.GetFileName(_currentProduct.ImagePath);
             }
+            else
+            {
+                _currentProduct.Stock = 0;
+                _currentProduct.Price = 0;
+                _currentProduct.Sale = 0;
+            }
 
             DataContext = _currentProduct;
         }
@@ -71,14 +77,13 @@ namespace ISIP423_Marinin_SPA.Pages
                 errors.AppendLine("Выберите производителя!");
 
             if (!int.TryParse(TBPrice.Text, out int price) || price < 0)
-            {
                 errors.AppendLine("Цена должна быть положительным целым числом!");
-            }
 
             if (!double.TryParse(TBSale.Text, out double sale) || sale < 0 || sale > 100)
-            {
                 errors.AppendLine("Скидка должна быть числом от 0 до 100!");
-            }
+
+            if (!int.TryParse(TBStock.Text, out int stock) || stock < 0)
+                errors.AppendLine("Количество на складе должно быть неотрицательным целым числом!");
 
             if (errors.Length > 0)
             {
@@ -88,6 +93,7 @@ namespace ISIP423_Marinin_SPA.Pages
 
             _currentProduct.TypeID = (int)cmbType.SelectedValue;
             _currentProduct.ManufacturerID = (int)cmbManufacturer.SelectedValue;
+            _currentProduct.Stock = stock;
 
             if (!string.IsNullOrWhiteSpace(_selectedImageSourcePath))
             {
@@ -107,9 +113,7 @@ namespace ISIP423_Marinin_SPA.Pages
             }
 
             if (_isNewProduct)
-            {
                 Core.Context.Products.Add(_currentProduct);
-            }
 
             try
             {
@@ -125,11 +129,12 @@ namespace ISIP423_Marinin_SPA.Pages
 
         private void ButtonClean_Click(object sender, RoutedEventArgs e)
         {
-            _currentProduct = new Products();
+            _currentProduct = new Products { Stock = 0, Price = 0, Sale = 0 };
             DataContext = _currentProduct;
 
             TBPrice.Text = "0";
             TBSale.Text = "0";
+            TBStock.Text = "0";
             TBDescription.Text = "";
             _selectedImageSourcePath = null;
             PhotoPreview.Source = null;

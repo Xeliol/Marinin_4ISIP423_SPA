@@ -89,27 +89,17 @@
         <Border Grid.Column="2" Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="10">
             <StackPanel>
                 <TextBlock Text="Заказы" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0 0 0 10"/>
-                <ListBox x:Name="ProductListBox" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch">
+                <ListBox x:Name="ProductListBox" ItemsSource="{Binding ProductsOrder}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Height="80" Background="Transparent" BorderThickness="0">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderThickness="1" BorderBrush="Gray" Padding="8" Margin="0 3">
-                                <StackPanel>
-                                    <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding OrderID, StringFormat=Заказ №{0}}" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="{Binding PreferedDate, StringFormat={}{0:dd.MM.yyyy}}" HorizontalAlignment="Center" Margin="0 3"/>
-                                    <ListBox ItemsSource="{Binding ProductsOrder}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Height="80" Background="Transparent" BorderThickness="0">
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding Products.Name}" HorizontalAlignment="Center" Margin="0 2"/>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                        <ListBox.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <StackPanel/>
-                                            </ItemsPanelTemplate>
-                                        </ListBox.ItemsPanel>
-                                    </ListBox>
-                                </StackPanel>
-                            </Border>
+                            <TextBlock HorizontalAlignment="Center" Margin="0 2">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0} × {1} шт.">
+                                        <Binding Path="Products.Name"/>
+                                        <Binding Path="Quantity"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                     <ListBox.ItemsPanel>

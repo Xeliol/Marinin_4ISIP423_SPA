@@ -56,6 +56,13 @@
                                  ToolTip="Введите скидку" VerticalContentAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0 6" HorizontalAlignment="Center">
+                        <TextBlock Text="Количество на складе:" FontSize="14" Width="220" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TBStock" Width="350" Height="28"
+                                 Text="{Binding Stock, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Введите количество на складе (целое число)"
+                                 VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 6" HorizontalAlignment="Center">
                         <TextBlock Text="Описание:" FontSize="14" Width="220" VerticalAlignment="Center"/>
                         <TextBox x:Name="TBDescription" Width="350" Height="28"
                                  Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"

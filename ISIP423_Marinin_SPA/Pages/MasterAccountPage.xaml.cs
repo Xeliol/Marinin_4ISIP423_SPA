@@ -10,19 +10,38 @@ namespace ISIP423_Marinin_SPA.Pages
     public partial class MasterAccountPage : Page
     {
         private Users _currentUser;
-        List<int> services = new List<int>();
+        private List<int> services = new List<int>();
 
         public MasterAccountPage()
         {
             InitializeComponent();
 
             var curdata = NavigationData.CurrentData as CurData;
-            _currentUser = Core.Context.Users.ToList()[curdata.ID - 1];
+            _currentUser = Core.Context.Users.FirstOrDefault(u => u.UserID == curdata.ID);
             this.DataContext = _currentUser;
 
             services = _currentUser.Services.Select(s => s.ServiceID).ToList();
-            SessionListBox.ItemsSource = Core.Context.Appointments
-                .Where(a => services.Contains(a.Services.ServiceID) && a.UserID != null).ToList();
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            var allAppointments = Core.Context.Appointments
+                .Where(a => services.Contains(a.Services.ServiceID) && a.UserID != null)
+                .ToList();
+
+            var upcoming = allAppointments
+                .Where(a => a.Reserved && !a.Completed && a.Date >= DateTime.Now)
+                .OrderBy(a => a.Date)
+                .ToList();
+
+            int completedCount = allAppointments.Count(a => a.Completed);
+
+            SessionListBox.ItemsSource = upcoming;
+            TbCompletedCount.Text = completedCount.ToString();
+            TbUpcomingCount.Text = upcoming.Count.ToString();
+            TbServicesCount.Text = _currentUser.Services.Count.ToString();
+
             ServiceListBox.ItemsSource = _currentUser.Services.ToList();
         }
 
@@ -60,10 +79,13 @@ namespace ISIP423_Marinin_SPA.Pages
         {
             if (sender is Button btn && btn.DataContext is Appointments app)
             {
-                Core.Context.Appointments.Remove(app);
+                if (MessageBox.Show($"Отметить запись клиента {app.Users?.Name} как выполненную?",
+                        "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                    return;
+
+                app.Completed = true;
                 Core.Context.SaveChanges();
-                SessionListBox.ItemsSource = Core.Context.Appointments
-                    .Where(a => services.Contains(a.Services.ServiceID) && a.UserID != null).ToList();
+                LoadData();
             }
         }
 

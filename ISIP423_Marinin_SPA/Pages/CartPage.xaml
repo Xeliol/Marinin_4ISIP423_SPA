@@ -26,20 +26,27 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border BorderThickness="1" BorderBrush="Gray" Padding="8" Margin="0 5">
-                                <Grid Height="110" HorizontalAlignment="Stretch">
+                                <Grid Height="120" HorizontalAlignment="Stretch">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="130"/>
-                                        <ColumnDefinition Width="220"/>
+                                        <ColumnDefinition Width="200"/>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="60"/>
                                     </Grid.ColumnDefinitions>
+
                                     <Border Grid.Column="0" BorderThickness="1" BorderBrush="LightGray" Width="120" Height="100" VerticalAlignment="Center">
                                         <Image Source="{Binding ImagePath, Converter={StaticResource ImgConverter}}" Stretch="UniformToFill"/>
                                     </Border>
-                                    <TextBlock Grid.Column="1" FontSize="16" FontWeight="Bold" Text="{Binding Name}"
-                                               VerticalAlignment="Center" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="10,0"/>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0">
+                                        <TextBlock FontSize="16" FontWeight="Bold" Text="{Binding Name}" TextWrapping="Wrap"/>
+                                        <TextBlock FontSize="11" Foreground="Gray" Text="{Binding Description}"
+                                   TextWrapping="Wrap" MaxHeight="36" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0">
-                                        <TextBlock Foreground="#dd4842" FontSize="14">
+                                        <TextBlock Foreground="#dd4842" FontSize="12">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
                                                     <Setter Property="Text" Value="{Binding Price, StringFormat={}{0} Руб.}"/>
@@ -52,14 +59,14 @@
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
-                                        <TextBlock FontSize="16" FontWeight="Bold">
+                                        <TextBlock FontSize="14" FontWeight="Bold">
                                             <TextBlock.Style>
-                                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                <Style TargetType="TextBlock">
                                                     <Setter Property="Text">
                                                         <Setter.Value>
-                                                            <MultiBinding StringFormat="Скидка: {0}% Цена: {1} Руб.">
-                                                                <Binding Path="Sale"/>
+                                                            <MultiBinding StringFormat="{}{0} Руб. (скидка {1}%)">
                                                                 <Binding Path="FinalPrice"/>
+                                                                <Binding Path="Sale"/>
                                                             </MultiBinding>
                                                         </Setter.Value>
                                                     </Setter>
@@ -71,10 +78,43 @@
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
+                                        <TextBlock FontSize="12" Foreground="#444" Margin="0 3 0 0">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="Итого: {0} Руб.">
+                                                    <Binding Path="TotalPrice"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock FontSize="11" Foreground="Gray" Margin="0 3 0 0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="{Binding Stock, StringFormat=В наличии: {0} шт.}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Stock}" Value="0">
+                                                            <Setter Property="Foreground" Value="#dd4842"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                            <Setter Property="Text" Value="Нет в наличии"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </StackPanel>
-                                    <Button Grid.Column="3" Width="50" Height="50" FontSize="24" FontWeight="Bold"
-                                            VerticalAlignment="Center" HorizontalAlignment="Center"
-                                            Foreground="White" Background="#dd4842" Content="✕" Click="RemoveButton_Click"/>
+
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0">
+                                        <Button Width="30" Height="30" FontSize="18" FontWeight="Bold"
+                                Content="−" Click="DecreaseButton_Click"/>
+                                        <TextBlock Text="{Binding Quantity}" FontSize="16" FontWeight="Bold"
+                                   Width="36" TextAlignment="Center" VerticalAlignment="Center"/>
+                                        <Button Width="30" Height="30" FontSize="18" FontWeight="Bold"
+                                Content="+" Click="IncreaseButton_Click"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="4" Width="50" Height="50" FontSize="24" FontWeight="Bold"
+                            VerticalAlignment="Center" HorizontalAlignment="Center"
+                            Foreground="White" Background="#dd4842" Content="✕"
+                            Click="RemoveButton_Click"
+                            ToolTip="Удалить товар из корзины"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

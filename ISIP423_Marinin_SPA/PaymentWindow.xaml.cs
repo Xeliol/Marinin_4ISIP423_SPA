@@ -54,6 +54,7 @@ namespace ISIP423_Marinin_SPA
                 {
                     ProductID = pc.Products.ProductID,
                     OrderID = order.OrderID,
+                    Quantity = pc.Quantity,
                 });
 
                 Core.Context.ProductsCart.Remove(pc);

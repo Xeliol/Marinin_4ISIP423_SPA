@@ -40,9 +40,9 @@
                                             <VisualBrush>
                                                 <VisualBrush.Visual>
                                                     <Border CornerRadius="10"
-                        Background="Black"
-                        Width="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualWidth}"
-                        Height="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualHeight}"/>
+                                                Background="Black"
+                                                Width="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualWidth}"
+                                                Height="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualHeight}"/>
                                                 </VisualBrush.Visual>
                                             </VisualBrush>
                                         </Image.OpacityMask>
@@ -84,7 +84,38 @@
                                         </Style>
                                     </TextBlock.Style>
                                 </TextBlock>
-                                <Button Margin="0 8 0 0" Width="120" Height="26" Click="Button_Click" Content="В корзину" HorizontalAlignment="Center"/>
+
+                                <!-- НОВОЕ: отображение остатка на складе -->
+                                <TextBlock HorizontalAlignment="Center" FontSize="11" Margin="0 4 0 0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="Gray"/>
+                                            <Setter Property="Text" Value="{Binding Stock, StringFormat=В наличии: {0} шт.}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Stock}" Value="0">
+                                                    <Setter Property="Foreground" Value="#dd4842"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                    <Setter Property="Text" Value="Нет в наличии"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <!-- Кнопка блокируется при Stock = 0 -->
+                                <Button Margin="0 8 0 0" Width="120" Height="26" Click="Button_Click" HorizontalAlignment="Center">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Content" Value="В корзину"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Stock}" Value="0">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                    <Setter Property="Content" Value="Нет в наличии"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
                             </StackPanel>
                         </Border>
                     </DataTemplate>
