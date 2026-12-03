@@ -17,8 +17,7 @@
         <TextBlock Grid.Row="0" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Text="Смена пароля"/>
 
         <Border Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Padding="20" Margin="15">
-            <Viewbox Stretch="Uniform" MaxHeight="500">
-                <StackPanel Width="400" VerticalAlignment="Center">
+            <StackPanel Width="400" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Margin="0 8" HorizontalAlignment="Center">
                         <TextBlock FontSize="16" Text="Логин: " Width="180" VerticalAlignment="Center"/>
                         <TextBox x:Name="TbLogin" Width="200" Height="28" VerticalContentAlignment="Center"/>
@@ -37,8 +36,7 @@
                     </StackPanel>
                     <Button x:Name="BtnSave" Margin="0 20 0 10" Width="200" Height="35" Content="Сохранить изменения" Click="BtnSave_Click" HorizontalAlignment="Center"/>
                     <Button x:Name="BtnCancel" Width="200" Height="35" Content="Отмена" Click="BtnCancel_Click" HorizontalAlignment="Center"/>
-                </StackPanel>
-            </Viewbox>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

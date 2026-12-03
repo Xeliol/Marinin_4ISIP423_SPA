@@ -25,7 +25,28 @@
             <ComboBox Margin="5" Width="120" Height="26" x:Name="TypeSortBox" VerticalContentAlignment="Center" SelectionChanged="TypeSortBox_SelectionChanged"/>
             <ComboBox Margin="5" Width="120" Height="26" x:Name="ManufacturerSortBox" VerticalContentAlignment="Center" SelectionChanged="ManufacturerSortBox_SelectionChanged"/>
             <Button Margin="5" Width="120" Height="26" Click="CartButton_Click" Content="Корзина 🛒"/>
-            <TextBox x:Name="SearchBox" Margin="5" Width="180" Height="26" VerticalContentAlignment="Center" TextChanged="TextBox_TextChanged"/>
+            <Grid Margin="5" Width="180" Height="26">
+                <TextBox x:Name="SearchBox" 
+             VerticalContentAlignment="Center" 
+             Padding="4,0"
+             TextChanged="TextBox_TextChanged"/>
+                <TextBlock Text="Поиск..." 
+               Foreground="Gray" 
+               VerticalAlignment="Center" 
+               Margin="7,0,0,0" 
+               IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
         </StackPanel>
 
         <Border Grid.Row="2" BorderThickness="1" BorderBrush="Gray" Margin="10">
@@ -103,18 +124,22 @@
                                 </TextBlock>
 
                                 <!-- Кнопка блокируется при Stock = 0 -->
+                                <!-- Кнопка блокируется при Stock = 0 -->
+                                <!-- Кнопка сохраняет глобальный стиль и реагирует на смену темы -->
                                 <Button Margin="0 8 0 0" Width="120" Height="26" Click="Button_Click" HorizontalAlignment="Center">
-                                    <Button.Style>
-                                        <Style TargetType="Button">
-                                            <Setter Property="Content" Value="В корзину"/>
-                                            <Style.Triggers>
+                                    <Button.IsEnabled>
+                                        <Binding Path="Stock"/>
+                                    </Button.IsEnabled>
+                                    <Button.ContentTemplate>
+                                        <DataTemplate>
+                                            <TextBlock x:Name="BtnText" Text="В корзину"/>
+                                            <DataTemplate.Triggers>
                                                 <DataTrigger Binding="{Binding Stock}" Value="0">
-                                                    <Setter Property="IsEnabled" Value="False"/>
-                                                    <Setter Property="Content" Value="Нет в наличии"/>
+                                                    <Setter TargetName="BtnText" Property="Text" Value="Нет в наличии"/>
                                                 </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Button.Style>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </Button.ContentTemplate>
                                 </Button>
                             </StackPanel>
                         </Border>
