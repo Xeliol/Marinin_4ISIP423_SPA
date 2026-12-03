@@ -87,28 +87,69 @@
         </Border>
 
         <Border Grid.Column="2" Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="10">
-            <StackPanel>
-                <TextBlock Text="Заказы" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0 0 0 10"/>
-                <ListBox x:Name="ProductListBox" ItemsSource="{Binding ProductsOrder}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Height="80" Background="Transparent" BorderThickness="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Заказы" FontSize="20" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0 0 0 10"/>
+
+                <ListBox Grid.Row="1" x:Name="ProductListBox"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 Background="Transparent" BorderThickness="0"
+                 HorizontalContentAlignment="Stretch">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock HorizontalAlignment="Center" Margin="0 2">
-                                <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0} × {1} шт.">
-                                        <Binding Path="Products.Name"/>
-                                        <Binding Path="Quantity"/>
-                                    </MultiBinding>
-                                </TextBlock.Text>
-                            </TextBlock>
+                            <Border BorderThickness="1" BorderBrush="Gray" Padding="8" Margin="0 3">
+                                <StackPanel>
+                                    <TextBlock FontSize="15" FontWeight="Bold"
+                                       Text="{Binding OrderID, StringFormat=Заказ №{0}}"
+                                       HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding PreferedDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                       HorizontalAlignment="Center" FontSize="11" Foreground="Gray"/>
+                                    <TextBlock Text="{Binding PaymentTypes.Name, StringFormat=Оплата: {0}}"
+                                       HorizontalAlignment="Center" FontSize="11"/>
+
+                                    <TextBlock HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Margin="0 4">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="● Не доставлено"/>
+                                                <Setter Property="Foreground" Value="#dd4842"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Delivered}" Value="True">
+                                                        <Setter Property="Text" Value="✔ Доставлено"/>
+                                                        <Setter Property="Foreground" Value="#2a9d5c"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                    <ListBox ItemsSource="{Binding ProductsOrder}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     Background="Transparent" BorderThickness="0"
+                                     MaxHeight="120">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock HorizontalAlignment="Center" Margin="0 1">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0} × {1} шт.">
+                                                            <Binding Path="Products.Name"/>
+                                                            <Binding Path="Quantity"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
-                    <ListBox.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel/>
-                        </ItemsPanelTemplate>
-                    </ListBox.ItemsPanel>
                 </ListBox>
-            </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </Page>

@@ -1,0 +1,148 @@
+﻿<Page x:Class="ISIP423_Marinin_SPA.Pages.ManagerOrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:ISIP423_Marinin_SPA.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="ManagerOrdersPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" FontSize="22" FontWeight="Bold"
+                   HorizontalAlignment="Center" Text="Все заказы"/>
+
+        <!-- Счётчики -->
+        <Grid Grid.Row="1" Margin="10 5 10 0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="0 0 5 0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="Ожидают доставки:" FontSize="14" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                    <TextBlock x:Name="TbPendingCount" Text="0" FontSize="22" FontWeight="Bold"
+                               Foreground="#dd4842" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="5 0 0 0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="Доставлено:" FontSize="14" VerticalAlignment="Center" Margin="0 0 10 0"/>
+                    <TextBlock x:Name="TbDeliveredCount" Text="0" FontSize="22" FontWeight="Bold"
+                               Foreground="#2a9d5c" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Список заказов -->
+        <Border Grid.Row="2" BorderThickness="1" BorderBrush="Gray" Margin="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="OrdersItemsControl" Margin="5">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="1" BorderBrush="Gray" Padding="12" Margin="4"
+                                    Background="#fafcff">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Delivered}" Value="True">
+                                                <Setter Property="Background" Value="#f0faf2"/>
+                                                <Setter Property="BorderBrush" Value="#2a9d5c"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="200"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Левая часть: инфо и состав -->
+                                    <StackPanel Grid.Column="0" Margin="0 0 10 0">
+                                        <TextBlock FontSize="16" FontWeight="Bold"
+                                                   Text="{Binding OrderID, StringFormat=Заказ №{0}}"/>
+                                        <TextBlock Margin="0 2 0 0"
+                                                   Text="{Binding Users.Name, StringFormat=Клиент: {0}}"/>
+                                        <TextBlock Text="{Binding Users.Phone, StringFormat=Телефон: {0}}"
+                                                   FontSize="12" Foreground="Gray"/>
+                                        <TextBlock Text="{Binding PreferedDate, StringFormat=Желаемая дата: {0:dd.MM.yyyy}}"
+                                                   Margin="0 2 0 0"/>
+                                        <TextBlock Text="{Binding PaymentTypes.Name, StringFormat=Оплата: {0}}"
+                                                   Margin="0 2 0 0"/>
+
+                                        <TextBlock Text="Состав заказа:" FontWeight="Bold" Margin="0 8 0 2"/>
+                                        <ItemsControl ItemsSource="{Binding ProductsOrder}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Margin="10 1 0 0" FontSize="12">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding StringFormat="• {0} × {1} шт.">
+                                                                <Binding Path="Products.Name"/>
+                                                                <Binding Path="Quantity"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+
+                                    <!-- Правая часть: статус + кнопка -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                HorizontalAlignment="Center">
+                                        <TextBlock HorizontalAlignment="Center" FontSize="13"
+                                                   FontWeight="Bold" Margin="0 0 0 10">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="⏳ Ожидает доставки"/>
+                                                    <Setter Property="Foreground" Value="#dd4842"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Delivered}" Value="True">
+                                                            <Setter Property="Text" Value="✔ Доставлено"/>
+                                                            <Setter Property="Foreground" Value="#2a9d5c"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+
+                                        <Button Click="MarkDelivered_Click" Width="180" Height="36"
+                                                FontWeight="Bold">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Content" Value="Отметить доставленным"/>
+                                                    <Setter Property="Background" Value="#2a72b8"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                    <Setter Property="Cursor" Value="Hand"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Delivered}" Value="True">
+                                                            <Setter Property="Content" Value="✔ Доставлено"/>
+                                                            <Setter Property="Background" Value="#2a9d5c"/>
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                            <Setter Property="Cursor" Value="Arrow"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

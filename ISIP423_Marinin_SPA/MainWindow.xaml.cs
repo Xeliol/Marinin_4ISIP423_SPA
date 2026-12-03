@@ -125,6 +125,8 @@ namespace ISIP423_Marinin_SPA
                 Application.Current.Resources.Clear();
                 // добавляем загруженный словарь ресурсов
                 Application.Current.Resources.MergedDictionaries.Add(resourceDict);
+                
+                AppIcon.Source = new BitmapImage(new Uri("pack://application:,,,/images/icon.png"));
             } else
             {
                 StyleButton.Content = "☾";
@@ -137,6 +139,8 @@ namespace ISIP423_Marinin_SPA
                 Application.Current.Resources.Clear();
                 // добавляем загруженный словарь ресурсов
                 Application.Current.Resources.MergedDictionaries.Add(resourceDict);
+
+                AppIcon.Source = new BitmapImage(new Uri("pack://application:,,,/images/icon_white.png"));
             }
         }
     }

@@ -93,7 +93,7 @@ namespace ISIP423_Marinin_SPA.Pages
             var grouped = Core.Context.ProductsCart
                 .Where(pc => pc.CartID == cart.CartID)
                 .GroupBy(pc => pc.ProductID)
-                .Select(g => new { Product = g.First().Products, Quantity = g.Count() })
+                .Select(g => new { Product = g.FirstOrDefault().Products, Quantity = g.Count() })
                 .ToList();
 
             cartItems = grouped.Select(g => new CartItem

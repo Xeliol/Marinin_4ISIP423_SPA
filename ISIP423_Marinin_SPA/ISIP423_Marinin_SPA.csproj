@@ -129,6 +129,9 @@
     <Compile Include="Pages\ChangePassPage.xaml.cs">
       <DependentUpon>ChangePassPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\ManagerOrdersPage.xaml.cs">
+      <DependentUpon>ManagerOrdersPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\ManufacturersTabPage.xaml.cs">
       <DependentUpon>ManufacturersTabPage.xaml</DependentUpon>
     </Compile>
@@ -285,6 +288,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\LoginPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ManagerOrdersPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -481,6 +488,8 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="images\icon.png" />
+    <Resource Include="images\icon_white.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

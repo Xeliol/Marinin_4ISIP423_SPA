@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,7 +11,6 @@ namespace ISIP423_Marinin_SPA.Pages
     public partial class MasterAccountPage : Page
     {
         private Users _currentUser;
-        private List<int> services = new List<int>();
 
         public MasterAccountPage()
         {
@@ -20,29 +20,41 @@ namespace ISIP423_Marinin_SPA.Pages
             _currentUser = Core.Context.Users.FirstOrDefault(u => u.UserID == curdata.ID);
             this.DataContext = _currentUser;
 
-            services = _currentUser.Services.Select(s => s.ServiceID).ToList();
             LoadData();
         }
 
         private void LoadData()
         {
-            var allAppointments = Core.Context.Appointments
-                .Where(a => services.Contains(a.Services.ServiceID) && a.UserID != null)
+            // Сервисы именно этого мастера (не полагаемся на lazy-loading)
+            var serviceIds = Core.Context.Services
+                .Where(s => s.MasterID == _currentUser.UserID)
+                .Select(s => s.ServiceID)
                 .ToList();
 
-            var upcoming = allAppointments
-                .Where(a => a.Reserved && !a.Completed && a.Date >= DateTime.Now)
-                .OrderBy(a => a.Date)
+            // Все записи с клиентом по этим услугам
+            var allAppointments = Core.Context.Appointments
+                .Include(a => a.Users)
+                .Include(a => a.Services)
+                .Where(a => serviceIds.Contains(a.ServiceID) && a.UserID != null)
+                .ToList();
+
+            // Все незавершённые (и прошедшие, и будущие) — чтобы мастер видел «зависшие»
+            var pending = allAppointments
+                .Where(a => a.Reserved && !a.Completed)
+                .OrderBy(a => a.Date < DateTime.Now ? 0 : 1)  // сначала «просроченные»
+                .ThenBy(a => a.Date)
                 .ToList();
 
             int completedCount = allAppointments.Count(a => a.Completed);
 
-            SessionListBox.ItemsSource = upcoming;
+            SessionListBox.ItemsSource = pending;
             TbCompletedCount.Text = completedCount.ToString();
-            TbUpcomingCount.Text = upcoming.Count.ToString();
-            TbServicesCount.Text = _currentUser.Services.Count.ToString();
+            TbUpcomingCount.Text = pending.Count.ToString();
+            TbServicesCount.Text = serviceIds.Count.ToString();
 
-            ServiceListBox.ItemsSource = _currentUser.Services.ToList();
+            ServiceListBox.ItemsSource = Core.Context.Services
+                .Where(s => s.MasterID == _currentUser.UserID)
+                .ToList();
         }
 
         private void ChangePhotoButton_Click(object sender, RoutedEventArgs e)

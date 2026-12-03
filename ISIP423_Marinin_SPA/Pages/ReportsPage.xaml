@@ -1,28 +1,117 @@
 ﻿<Page x:Class="ISIP423_Marinin_SPA.Pages.ReportsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:ISIP423_Marinin_SPA.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="900"
       Title="ReportsPage">
 
+    <Page.Resources>
+        <Style x:Key="ActionCard" TargetType="Border">
+            <Setter Property="Background" Value="#FAFBFD"/>
+            <Setter Property="BorderBrush" Value="#D0D7E2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Width" Value="250"/>
+            <Setter Property="Height" Value="170"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EFF4FC"/>
+                    <Setter Property="BorderBrush" Value="#275e9f"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"></ColumnDefinition>
-            <ColumnDefinition Width="*"></ColumnDefinition>
-            <ColumnDefinition Width="*"></ColumnDefinition>
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"></RowDefinition>
-            <RowDefinition Height="*"></RowDefinition>
-            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" FontSize="24" FontWeight="Bold" VerticalAlignment="Top" TextAlignment="Center">Отчёты</TextBlock>
-        <Button x:Name="OrdersDynamic" Grid.Column="0" Grid.Row="1" Margin="30" FontSize="24" FontWeight="Bold" Click="OrdersDynamic_Click" >Динамика заказов</Button>
-        <Button x:Name="ServicesPopularity" Grid.Column="1" Grid.Row="1" Margin="30" FontSize="24" FontWeight="Bold" Click="ServicesPopularity_Click">Востребованность сервисов</Button>
-        <Button x:Name="ProductTypes" Grid.Column="2" Grid.Row="1" Margin="30" FontSize="24" FontWeight="Bold" Click="ProductTypes_Click">Категории товаров</Button>
-        <Button x:Name="MastersLoad" Grid.Column="1" Grid.Row="2" Margin="30" FontSize="24" FontWeight="Bold" Click="MastersLoad_Click">Нагрузка мастеров</Button>
+
+        <!-- Шапка (как в исходнике) -->
+        <TextBlock Grid.Row="0" FontSize="24" FontWeight="Bold"
+                   VerticalAlignment="Center" TextAlignment="Center"
+                   Text="Отчёты" Margin="0 10"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="15,5">
+                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,10,5,5">
+                    <TextBlock Text="Продажи и товары" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                </Border>
+                <WrapPanel HorizontalAlignment="Left">
+                    <Border Style="{StaticResource ActionCard}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0">
+                                <TextBlock Text="Динамика заказов" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Число заказов по дням"
+                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Row="2" Content="Открыть" Click="OrdersDynamic_Click" Height="30" Margin="0"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource ActionCard}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0">
+                                <TextBlock Text="Категории товаров" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Продажи по категориям"
+                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Row="2" Content="Открыть" Click="ProductTypes_Click" Height="30" Margin="0"/>
+                        </Grid>
+                    </Border>
+                </WrapPanel>
+
+                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
+                    <TextBlock Text="Услуги и персонал" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                </Border>
+                <WrapPanel HorizontalAlignment="Left">
+                    <Border Style="{StaticResource ActionCard}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0">
+                                <TextBlock Text="Востребованность сервисов" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Какие услуги бронируют чаще"
+                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Row="2" Content="Открыть" Click="ServicesPopularity_Click" Height="30" Margin="0"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource ActionCard}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0">
+                                <TextBlock Text="Нагрузка мастеров" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Записи по каждому мастеру"
+                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Row="2" Content="Открыть" Click="MastersLoad_Click" Height="30" Margin="0"/>
+                        </Grid>
+                    </Border>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

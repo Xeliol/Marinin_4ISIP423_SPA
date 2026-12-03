@@ -49,7 +49,7 @@ namespace ISIP423_Marinin_SPA.Pages
 
         private void Orders_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new OrdersTabPage());
+            NavigationService.Navigate(new ManagerOrdersPage());
         }
 
         private void Manufacturers_Click(object sender, RoutedEventArgs e)

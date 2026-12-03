@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,15 +16,24 @@ namespace ISIP423_Marinin_SPA.Pages
             InitializeComponent();
 
             var curdata = NavigationData.CurrentData as CurData;
-            _currentUser = Core.Context.Users.ToList()[curdata.ID - 1];
+            _currentUser = Core.Context.Users.FirstOrDefault(u => u.UserID == curdata.ID);
 
             this.DataContext = _currentUser;
 
             SessionListBox.ItemsSource = Core.Context.Appointments
-                .Where(t => t.UserID == _currentUser.UserID).ToList();
+                .Include(a => a.Services)
+                .Include(a => a.Services.Users)
+                .Where(t => t.UserID == _currentUser.UserID)
+                .OrderBy(t => t.Date)
+                .ToList();
 
+            // Заказы клиента вместе с товарами и типом оплаты
             ProductListBox.ItemsSource = Core.Context.Orders
-                .Where(o => o.UserID == _currentUser.UserID).ToList();
+                .Include(o => o.PaymentTypes)
+                .Include(o => o.ProductsOrder.Select(po => po.Products))
+                .Where(o => o.UserID == _currentUser.UserID)
+                .OrderByDescending(o => o.PreferedDate)
+                .ToList();
         }
 
         private void ChangePhotoButton_Click(object sender, RoutedEventArgs e)

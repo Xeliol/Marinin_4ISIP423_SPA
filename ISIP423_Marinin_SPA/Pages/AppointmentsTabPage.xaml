@@ -20,11 +20,12 @@
         <Border Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Margin="10">
             <DataGrid x:Name="DataGridAppointments" AutoGenerateColumns="False" IsReadOnly="True" BorderThickness="0">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="№ Записи" Binding="{Binding AppointmentID}" Width="80"/>
-                    <DataGridTextColumn Header="Клиент" Binding="{Binding Users.Name}" Width="200"/>
-                    <DataGridTextColumn Header="Услуга" Binding="{Binding Services.Name}" Width="200"/>
-                    <DataGridTextColumn Header="Дата и время" Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="150"/>
-                    <DataGridCheckBoxColumn Header="Бронь" Binding="{Binding Reserved}" Width="80"/>
+                    <DataGridTextColumn Header="№ Записи" Binding="{Binding AppointmentID}" Width="70"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding Users.Name}" Width="170"/>
+                    <DataGridTextColumn Header="Услуга" Binding="{Binding Services.Name}" Width="180"/>
+                    <DataGridTextColumn Header="Дата и время" Binding="{Binding Date, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="140"/>
+                    <DataGridCheckBoxColumn Header="Бронь" Binding="{Binding Reserved}" Width="70"/>
+                    <DataGridCheckBoxColumn Header="Выполнено" Binding="{Binding Completed}" Width="90"/>
                     <DataGridTemplateColumn Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
