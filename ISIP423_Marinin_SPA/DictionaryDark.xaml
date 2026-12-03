@@ -1,7 +1,32 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="HeaderBorderBrush" Color="#006b80"/>
-    
+
+    <!-- Цвета для админ-панели (Тёмная тема) -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#009bb8"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#1e4866"/>
+    <SolidColorBrush x:Key="CardHoverBackgroundBrush" Color="#245478"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#2f678f"/>
+    <SolidColorBrush x:Key="CardTitleBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CardSubtitleBrush" Color="#B0C4D4"/>
+
+    <Style x:Key="ActionCard" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="15"/>
+        <Setter Property="Margin" Value="6"/>
+        <Setter Property="Width" Value="250"/>
+        <Setter Property="Height" Value="170"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource CardHoverBackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style
         TargetType="Button">
         <Setter Property="Margin" Value="10"/>

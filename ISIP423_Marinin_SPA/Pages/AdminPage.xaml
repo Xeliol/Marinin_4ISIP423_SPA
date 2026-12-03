@@ -8,32 +8,13 @@
       d:DesignHeight="650" d:DesignWidth="1000"
       Title="AdminPage">
 
-    <Page.Resources>
-        <Style x:Key="ActionCard" TargetType="Border">
-            <Setter Property="Background" Value="#FAFBFD"/>
-            <Setter Property="BorderBrush" Value="#D0D7E2"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Padding" Value="15"/>
-            <Setter Property="Margin" Value="6"/>
-            <Setter Property="Width" Value="250"/>
-            <Setter Property="Height" Value="170"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#EFF4FC"/>
-                    <Setter Property="BorderBrush" Value="#275e9f"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </Page.Resources>
-
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка (как в исходнике) -->
+        <!-- Шапка -->
         <Grid Grid.Row="0">
             <TextBlock FontSize="24" FontWeight="Bold" VerticalAlignment="Center"
                        HorizontalAlignment="Center" Text="Управление (Админ)" Margin="0 10"/>
@@ -44,159 +25,159 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="15,5">
-                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,10,5,5">
-                    <TextBlock Text="Заказы и записи" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,10,5,5">
+                    <TextBlock Text="Заказы и записи" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                 </Border>
                 <WrapPanel HorizontalAlignment="Left">
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Заказы" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Заказы" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Все заказы клиентов и статус доставки"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Orders_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Записи" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Записи" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Записи клиентов на услуги мастеров"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Appointments_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
                 </WrapPanel>
 
-                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
-                    <TextBlock Text="Каталог товаров" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
+                    <TextBlock Text="Каталог товаров" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                 </Border>
                 <WrapPanel HorizontalAlignment="Left">
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Товары" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Товары" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Каталог товаров и остатки на складе"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Products_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Типы товаров" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Типы товаров" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Категории для классификации"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="ProductTypes_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Производители" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Производители" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Бренды и поставщики"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Manufacturers_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
                 </WrapPanel>
 
-                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
-                    <TextBlock Text="Каталог услуг" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
+                    <TextBlock Text="Каталог услуг" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                 </Border>
                 <WrapPanel HorizontalAlignment="Left">
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Услуги" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Услуги" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Услуги мастеров и их цены"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Services_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Типы услуг" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Типы услуг" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Категории для классификации услуг"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11" Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="ServiceTypes_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
                 </WrapPanel>
 
-                <Border BorderBrush="#275e9f" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
-                    <TextBlock Text="Пользователи и аналитика" FontSize="16" FontWeight="Bold" Foreground="#275e9f"/>
+                <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="4,0,0,0" Padding="8,0,0,0" Margin="5,15,5,5">
+                    <TextBlock Text="Пользователи и аналитика" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                 </Border>
                 <WrapPanel HorizontalAlignment="Left">
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Пользователи" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Пользователи" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Клиенты, мастера, менеджеры, админы"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11"  Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Users_Click" Height="30" Margin="0"/>
                         </Grid>
                     </Border>
-                    <Border Style="{StaticResource ActionCard}">
-                        <Grid>
+                    <Border Style="{DynamicResource ActionCard}">
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="Отчёты и графики" FontSize="15" FontWeight="Bold" Foreground="#222"/>
+                                <TextBlock Text="Отчёты и графики" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource CardTitleBrush}"/>
                                 <TextBlock Text="Аналитика по продажам и загрузке"
-                                           FontSize="11" Foreground="#667" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                           FontSize="11"  Foreground="{DynamicResource CardSubtitleBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             </StackPanel>
                             <Button Grid.Row="2" Content="Перейти" Click="Reports_Click" Height="30" Margin="0"/>
                         </Grid>
