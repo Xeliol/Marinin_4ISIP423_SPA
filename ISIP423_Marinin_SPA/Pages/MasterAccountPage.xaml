@@ -66,7 +66,7 @@
 
             <Border Grid.Column="0" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="0 0 5 0">
                 <StackPanel HorizontalAlignment="Center">
-                    <TextBlock Text="Выполнено услуг" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Выполнено услуг" FontSize="12" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TbCompletedCount" Text="0" FontSize="28" FontWeight="Bold"
                        Foreground="#2a9d5c" HorizontalAlignment="Center"/>
                 </StackPanel>
@@ -74,7 +74,7 @@
 
             <Border Grid.Column="1" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="5 0">
                 <StackPanel HorizontalAlignment="Center">
-                    <TextBlock Text="Активные" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Активные" FontSize="12" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TbUpcomingCount" Text="0" FontSize="28" FontWeight="Bold"
                        Foreground="#418cd4" HorizontalAlignment="Center"/>
                 </StackPanel>
@@ -82,7 +82,7 @@
 
             <Border Grid.Column="2" BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="5 0 0 0">
                 <StackPanel HorizontalAlignment="Center">
-                    <TextBlock Text="Всего услуг" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Всего услуг" FontSize="12" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TbServicesCount" Text="0" FontSize="28" FontWeight="Bold"
                        Foreground="#9d75c8" HorizontalAlignment="Center"/>
                 </StackPanel>
@@ -112,7 +112,7 @@
                             <Border BorderThickness="1" BorderBrush="Gray" Padding="6" Margin="0 3">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                     <StackPanel VerticalAlignment="Center" Margin="10 0" Width="65">
-                                        <TextBlock Text="{Binding Date, StringFormat={}{0:d MMM}}" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Date, StringFormat={}{0:d MMMM}}" HorizontalAlignment="Center" FontWeight="Bold"/>
                                         <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}" HorizontalAlignment="Center" FontSize="9" Foreground="Gray"/>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Date, StringFormat={}{0:HH:mm}}" Margin="10"
