@@ -43,8 +43,9 @@ namespace ISIP423_Marinin_SPA.Pages
             if (order.Delivered) return;
 
             string clientName = order.Users?.Name ?? "клиента";
+            string action = order.IsPickup ? "выдан клиенту" : "доставлен";
             if (MessageBox.Show(
-                    $"Отметить заказ №{order.OrderID} ({clientName}) как доставленный?",
+                    $"Отметить заказ №{order.OrderID} ({clientName}) как {action}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
                 != MessageBoxResult.Yes)
                 return;

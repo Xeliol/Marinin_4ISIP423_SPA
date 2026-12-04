@@ -25,6 +25,27 @@
                     <DataGridTextColumn Header="Желаемая дата" Binding="{Binding PreferedDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="110"/>
                     <DataGridTextColumn Header="Тип оплаты" Binding="{Binding PaymentTypes.Name}" Width="120"/>
                     <DataGridCheckBoxColumn Header="Доставлено" Binding="{Binding Delivered}" Width="90"/>
+                    <DataGridTemplateColumn Header="Способ получения" Width="130">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Доставка"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsPickup}" Value="True">
+                                                    <Setter Property="Text" Value="Самовывоз"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="180"/>
+
                     <DataGridTemplateColumn Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

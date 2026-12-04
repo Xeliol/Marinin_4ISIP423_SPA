@@ -4,21 +4,21 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="c80b2825c9574275ba17781d82e263bf" Name="Diagram1">
-        <EntityTypeShape EntityType="Marinin_SpaModel.Appointments" Width="1.5" PointX="5.25" PointY="6.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Cart" Width="1.5" PointX="5.25" PointY="10" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Manufacturers" Width="1.5" PointX="6" PointY="15.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Orders" Width="1.5" PointX="8.25" PointY="6.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.PaymentTypes" Width="1.5" PointX="6" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Products" Width="1.5" PointX="8.25" PointY="15.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.ProductsCart" Width="1.5" PointX="7.5" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.ProductsOrder" Width="1.5" PointX="10.5" PointY="6.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.ProductTypes" Width="1.5" PointX="6" PointY="18" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Services" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.ServiceTypes" Width="1.5" PointX="3" PointY="2.75" IsExpanded="true" />
+      <Diagram DiagramId="6c9fbe49024245df93fe002b14f5d9de" Name="Diagram1">
+        <EntityTypeShape EntityType="Marinin_SpaModel.Appointments" Width="1.5" PointX="5.25" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Cart" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Manufacturers" Width="1.5" PointX="6" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Orders" Width="1.5" PointX="8.25" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.PaymentTypes" Width="1.5" PointX="6" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Products" Width="1.5" PointX="8.25" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.ProductsCart" Width="1.5" PointX="7.5" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.ProductsOrder" Width="1.5" PointX="10.5" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.ProductTypes" Width="1.5" PointX="6" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Services" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.ServiceTypes" Width="1.5" PointX="3" PointY="3" IsExpanded="true" />
         <EntityTypeShape EntityType="Marinin_SpaModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.Users" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="Marinin_SpaModel.UserType" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.Users" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marinin_SpaModel.UserType" Width="1.5" PointX="0.75" PointY="7" IsExpanded="true" />
         <AssociationConnector Association="Marinin_SpaModel.FK_Appointments_Services" ManuallyRouted="false" />
         <AssociationConnector Association="Marinin_SpaModel.FK_Appointments_Users" ManuallyRouted="false" />
         <AssociationConnector Association="Marinin_SpaModel.FK_Cart_Users" ManuallyRouted="false" />

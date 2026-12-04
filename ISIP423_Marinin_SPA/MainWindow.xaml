@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ISIP423_Marinin_SPA"
         mc:Ignorable="d"
-        Title="СПА-салон" Height="450" Width="800" Loaded="Window_Loaded" Closing="Window_Closing">
+        Title="СПА-салон" Height="auto" Width="auto" Loaded="Window_Loaded" Closing="Window_Closing">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>

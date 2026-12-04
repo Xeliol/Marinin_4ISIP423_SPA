@@ -25,6 +25,8 @@ namespace ISIP423_Marinin_SPA
         public bool Delivered { get; set; }
         public System.DateTime PreferedDate { get; set; }
         public int PaymentTypeID { get; set; }
+        public bool IsPickup { get; set; }
+        public string Address { get; set; }
     
         public virtual PaymentTypes PaymentTypes { get; set; }
         public virtual Users Users { get; set; }

@@ -490,6 +490,8 @@
   <ItemGroup>
     <Resource Include="images\icon.png" />
     <Resource Include="images\icon_white.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

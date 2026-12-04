@@ -76,7 +76,7 @@
                 <StackPanel HorizontalAlignment="Center">
                     <TextBlock Text="Активные" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TbUpcomingCount" Text="0" FontSize="28" FontWeight="Bold"
-                       Foreground="#2a72b8" HorizontalAlignment="Center"/>
+                       Foreground="#418cd4" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
@@ -84,7 +84,7 @@
                 <StackPanel HorizontalAlignment="Center">
                     <TextBlock Text="Всего услуг" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
                     <TextBlock x:Name="TbServicesCount" Text="0" FontSize="28" FontWeight="Bold"
-                       Foreground="#6a3d9a" HorizontalAlignment="Center"/>
+                       Foreground="#9d75c8" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -163,7 +163,7 @@
                                     <TextBlock Text="{Binding Description}" HorizontalAlignment="Center"
                                                TextWrapping="Wrap" FontSize="11"/>
                                     <TextBlock Text="{Binding Price, StringFormat={}{0} Руб.}"
-                                               HorizontalAlignment="Center" FontWeight="Bold" Foreground="#2a72b8"/>
+                                               HorizontalAlignment="Center" FontWeight="Bold"/>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>

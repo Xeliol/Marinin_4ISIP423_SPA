@@ -25,7 +25,7 @@
                 <ListBox x:Name="CartListBox" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border BorderThickness="1" BorderBrush="Gray" Padding="8" Margin="0 5">
+                            <Border BorderThickness="1" Padding="8" Margin="0 5">
                                 <Grid Height="120" HorizontalAlignment="Stretch">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="130"/>
@@ -78,7 +78,7 @@
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
-                                        <TextBlock FontSize="12" Foreground="#444" Margin="0 3 0 0">
+                                        <TextBlock FontSize="12" Margin="0 3 0 0">
                                             <TextBlock.Text>
                                                 <MultiBinding StringFormat="Итого: {0} Руб.">
                                                     <Binding Path="TotalPrice"/>

@@ -110,8 +110,7 @@
                                  BorderThickness="0" Background="Transparent">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderThickness="1" BorderBrush="LightGray" Background="#f5f9ff"
-                                            CornerRadius="6" Padding="10" Margin="4" Width="140">
+                                    <Border BorderThickness="1" Style="{DynamicResource ActionCard}" Width="140" Height="120">
                                         <StackPanel>
                                             <TextBlock Text="{Binding Date, StringFormat={}{0:HH:mm}}"
                                                        FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>

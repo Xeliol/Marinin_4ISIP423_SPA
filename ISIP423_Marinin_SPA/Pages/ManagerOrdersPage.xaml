@@ -79,7 +79,30 @@
                                                    Margin="0 2 0 0"/>
                                         <TextBlock Text="{Binding PaymentTypes.Name, StringFormat=Оплата: {0}}"
                                                    Margin="0 2 0 0"/>
-
+                                        <TextBlock Margin="0 2 0 0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="Способ получения: Доставка по адресу"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPickup}" Value="True">
+                                                            <Setter Property="Text" Value="Способ получения: Самовывоз"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Address, StringFormat=Адрес: {0}}" Margin="0 2 0 0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPickup}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                         <TextBlock Text="Состав заказа:" FontWeight="Bold" Margin="0 8 0 2"/>
                                         <ItemsControl ItemsSource="{Binding ProductsOrder}">
                                             <ItemsControl.ItemTemplate>
@@ -98,26 +121,42 @@
                                     </StackPanel>
 
                                     <!-- Правая часть: статус + кнопка -->
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center"
-                                                HorizontalAlignment="Center">
-                                        <TextBlock HorizontalAlignment="Center" FontSize="13"
-                                                   FontWeight="Bold" Margin="0 0 0 10">
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <TextBlock HorizontalAlignment="Center" FontSize="13" FontWeight="Bold" Margin="0 0 0 10">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="Text" Value="⏳ Ожидает доставки"/>
+                                                    <Setter Property="Text" Value="Ожидает доставки..."/>
                                                     <Setter Property="Foreground" Value="#dd4842"/>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Delivered}" Value="True">
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsPickup}" Value="True"/>
+                                                                <Condition Binding="{Binding Delivered}" Value="False"/>
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Text" Value="Ожидает выдачи..."/>
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsPickup}" Value="True"/>
+                                                                <Condition Binding="{Binding Delivered}" Value="True"/>
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Text" Value="✔ Выдан"/>
+                                                            <Setter Property="Foreground" Value="#2a9d5c"/>
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsPickup}" Value="False"/>
+                                                                <Condition Binding="{Binding Delivered}" Value="True"/>
+                                                            </MultiDataTrigger.Conditions>
                                                             <Setter Property="Text" Value="✔ Доставлено"/>
                                                             <Setter Property="Foreground" Value="#2a9d5c"/>
-                                                        </DataTrigger>
+                                                        </MultiDataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
 
-                                        <Button Click="MarkDelivered_Click" Width="180" Height="36"
-                                                FontWeight="Bold">
+                                        <Button Click="MarkDelivered_Click" Width="180" Height="36" FontWeight="Bold">
                                             <Button.Style>
                                                 <Style TargetType="Button">
                                                     <Setter Property="Content" Value="Отметить доставленным"/>
@@ -126,12 +165,21 @@
                                                     <Setter Property="BorderThickness" Value="0"/>
                                                     <Setter Property="Cursor" Value="Hand"/>
                                                     <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPickup}" Value="True">
+                                                            <Setter Property="Content" Value="Выдать клиенту"/>
+                                                        </DataTrigger>
                                                         <DataTrigger Binding="{Binding Delivered}" Value="True">
-                                                            <Setter Property="Content" Value="✔ Доставлено"/>
                                                             <Setter Property="Background" Value="#2a9d5c"/>
                                                             <Setter Property="IsEnabled" Value="False"/>
                                                             <Setter Property="Cursor" Value="Arrow"/>
                                                         </DataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsPickup}" Value="True"/>
+                                                                <Condition Binding="{Binding Delivered}" Value="True"/>
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Content" Value="✔ Выдан"/>
+                                                        </MultiDataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>

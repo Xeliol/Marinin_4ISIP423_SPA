@@ -39,6 +39,8 @@
           <Property Name="Delivered" Type="bit" Nullable="false" />
           <Property Name="PreferedDate" Type="datetime" Nullable="false" />
           <Property Name="PaymentTypeID" Type="int" Nullable="false" />
+          <Property Name="IsPickup" Type="bit" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="PaymentTypes">
           <Key>
@@ -418,6 +420,8 @@
           <Property Name="Delivered" Type="Boolean" Nullable="false" />
           <Property Name="PreferedDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="PaymentTypeID" Type="Int32" Nullable="false" />
+          <Property Name="IsPickup" Type="Boolean" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="PaymentTypes" Relationship="Self.FK_Orders_PaymentTypes" FromRole="Orders" ToRole="PaymentTypes" />
           <NavigationProperty Name="Users" Relationship="Self.FK_Orders_Users" FromRole="Orders" ToRole="Users" />
           <NavigationProperty Name="ProductsOrder" Relationship="Self.FK_ProductsOrder_Orders" FromRole="Orders" ToRole="ProductsOrder" />
@@ -818,6 +822,8 @@
                 <ScalarProperty Name="Delivered" ColumnName="Delivered" />
                 <ScalarProperty Name="PreferedDate" ColumnName="PreferedDate" />
                 <ScalarProperty Name="PaymentTypeID" ColumnName="PaymentTypeID" />
+                <ScalarProperty Name="IsPickup" ColumnName="IsPickup" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
