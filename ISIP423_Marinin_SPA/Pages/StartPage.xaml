@@ -50,7 +50,14 @@
         </StackPanel>
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <ListBox x:Name="MasterListBox" Background="Transparent" BorderThickness="0" Margin="5">
+            <ListBox Grid.Row="2" 
+         x:Name="MasterListBox" 
+         Background="Transparent" 
+         BorderThickness="0" 
+         Margin="5"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.VerticalScrollBarVisibility="Auto">
+
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border BorderThickness="1" BorderBrush="Gray" Margin="10" Padding="12" Width="320" Height="580">
@@ -68,9 +75,9 @@
                                             <VisualBrush>
                                                 <VisualBrush.Visual>
                                                     <Border CornerRadius="20"
-                                                            Background="Black"
-                                                            Width="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualWidth}"
-                                                            Height="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualHeight}"/>
+                                                Background="Black"
+                                                Width="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualWidth}"
+                                                Height="{Binding RelativeSource={RelativeSource AncestorType=Image}, Path=ActualHeight}"/>
                                                 </VisualBrush.Visual>
                                             </VisualBrush>
                                         </Image.OpacityMask>
@@ -82,7 +89,7 @@
                                 <Button Grid.Row="2" Width="180" Height="30" FontSize="14" Content="Страница мастера" Click="MasterButton_Click" Margin="0 0 0 12"/>
 
                                 <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
-                                    <ItemsControl x:Name="ServiceListBox" ItemsSource="{Binding Services}">
+                                    <ItemsControl x:Name="ServiceListBox" ItemsSource="{Binding FilteredServices}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border BorderThickness="1" BorderBrush="LightGray" Padding="8 6" Margin="0 0 0 6">
@@ -115,7 +122,7 @@
 
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal"/>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
 
@@ -123,7 +130,6 @@
                     <Style TargetType="ListBoxItem">
                         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                        <!-- Задаем фиксированный размер контейнера, чтобы карточки не прыгали и стояли ровно -->
                         <Setter Property="Width" Value="340"/>
                         <Setter Property="Height" Value="600"/>
                         <Setter Property="Template">
