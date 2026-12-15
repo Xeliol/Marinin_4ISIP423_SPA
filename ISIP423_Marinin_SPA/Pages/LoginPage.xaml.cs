@@ -41,47 +41,24 @@ namespace ISIP423_Marinin_SPA.Pages
 
         public void CaptchaSwitch()
         {
-            switch (captcha.Visibility)
+            if (CaptchaPanel.Visibility == Visibility.Visible)
             {
-                case Visibility.Visible:
-                    LoginBox.Clear();
-                    PassBox.Clear();
+                LoginBox.Clear();
+                PassBox.Clear();
+                captchaInput.Clear();
 
-                    captcha.Visibility = Visibility.Hidden;
-                    captchaInput.Visibility = Visibility.Hidden;
-                    labelCaptcha.Visibility = Visibility.Hidden;
-                    submitCaptcha.Visibility = Visibility.Hidden;
+                CaptchaPanel.Visibility = Visibility.Collapsed;
+                LoginPanel.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                captchaInput.Clear();
 
-                    labelLogin.Visibility = Visibility.Visible;
-                    labelPass.Visibility = Visibility.Visible;
-                    LoginBox.Visibility = Visibility.Visible;
-                    PassBox.Visibility = Visibility.Visible;
-                    noAccount.Visibility = Visibility.Visible;
-                    forgotPass.Visibility = Visibility.Visible;
-
-                    ButtonChangePassword.Visibility = Visibility.Visible;
-                    LoginButton.Visibility = Visibility.Visible;
-                    regButton.Visibility = Visibility.Visible;
-                    return;
-                case Visibility.Hidden:
-                    captcha.Visibility = Visibility.Visible;
-                    captchaInput.Visibility = Visibility.Visible;
-                    labelCaptcha.Visibility = Visibility.Visible;
-                    submitCaptcha.Visibility = Visibility.Visible;
-
-                    labelLogin.Visibility = Visibility.Hidden;
-                    labelPass.Visibility = Visibility.Hidden;
-                    LoginBox.Visibility = Visibility.Hidden;
-                    PassBox.Visibility = Visibility.Hidden;
-                    noAccount.Visibility = Visibility.Hidden;
-                    forgotPass.Visibility = Visibility.Hidden;
-
-                    regButton.Visibility = Visibility.Hidden;
-                    ButtonChangePassword.Visibility = Visibility.Hidden;
-                    LoginButton.Visibility = Visibility.Hidden;
-                    return;
+                CaptchaPanel.Visibility = Visibility.Visible;
+                LoginPanel.Visibility = Visibility.Collapsed;
             }
         }
+
 
         public void CaptchaChange()
 
@@ -129,7 +106,7 @@ namespace ISIP423_Marinin_SPA.Pages
             {
                 if (failedAttempts >= 3)
                 {
-                    if (captcha.Visibility != Visibility.Visible)
+                    if (CaptchaPanel.Visibility != Visibility.Visible)
                     {
                         CaptchaSwitch();
                     }

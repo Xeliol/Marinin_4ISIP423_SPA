@@ -17,8 +17,9 @@
         <TextBlock Grid.Row="0" FontSize="24" FontWeight="Bold"
                    HorizontalAlignment="Center" Margin="0 20 0 0">Вход</TextBlock>
 
-        <StackPanel Grid.Row="1" Width="360" HorizontalAlignment="Center"
-                    VerticalAlignment="Center" Margin="0 0 0 40">
+        <!-- Блок авторизации-->
+        <StackPanel x:Name="LoginPanel" Grid.Row="1" Width="360" 
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 0 40">
 
             <!-- Логин -->
             <TextBlock x:Name="labelLogin" FontSize="12" Text="Логин:" Margin="0 0 0 3"/>
@@ -49,10 +50,15 @@
                 <Button x:Name="ButtonChangePassword" Content="Сменить пароль" Height="24" FontSize="11"
                         Padding="10 0" Margin="6 0 0 0" Click="ButtonChangePassword_Click"/>
             </StackPanel>
+        </StackPanel>
 
-            <!-- Капча (скрыта до активации) -->
+        <!-- Блок капчи -->
+        <StackPanel x:Name="CaptchaPanel" Grid.Row="1" 
+                    HorizontalAlignment="Center" VerticalAlignment="Center" 
+                    Margin="0 0 0 40" Visibility="Collapsed">
+
             <Label Content="Капча:" Name="labelCaptcha" FontSize="14"
-                   HorizontalAlignment="Center" Margin="0 15 0 0" Visibility="Hidden"/>
+                   HorizontalAlignment="Center"/>
 
             <TextBox Name="captcha" Height="42" Width="156" Margin="0 5"
                      Foreground="Red" FontStyle="Italic" FontWeight="Heavy"
@@ -61,13 +67,14 @@
                      CommandManager.PreviewExecuted="textBox_PreviewExecuted"
                      ContextMenu="{x:Null}"
                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                     HorizontalAlignment="Center" Visibility="Hidden"/>
+                     HorizontalAlignment="Center"/>
 
             <TextBox Name="captchaInput" Height="34" Width="160" Margin="0 5"
-                     HorizontalAlignment="Center" Visibility="Hidden"/>
+                     HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                     HorizontalAlignment="Center"/>
 
             <Button Name="submitCaptcha" Content="Подтвердить" Width="120" Height="34"
-                    Margin="0 5" HorizontalAlignment="Center" Visibility="Hidden"
+                    Margin="0 10 0 0" HorizontalAlignment="Center"
                     Click="submitCaptcha_Click"/>
         </StackPanel>
     </Grid>
