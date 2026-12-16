@@ -86,10 +86,12 @@ namespace ISIP423_Marinin_SPA.Pages
             {
                 Users new_user = new Users
                 {
+                    Name = NameBox.Text,
                     Login = LoginBox.Text,
                     Password = GetHash(PassBox1.Password),
                     Phone = PhoneBox.Text,
                     TypeID = 1,
+                    ImagePath = "/images/default.jpg"
                 };
                 if (IsValidEmailRegex(EmailBox.Text))
                 {
